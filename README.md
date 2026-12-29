@@ -6,6 +6,10 @@ Steer a pilot boat through five buoy gates. Open the inspector to watch all eigh
 
 [Get the Godot project](https://github.com/KanoKeine/breakwater-pilot/releases/download/v1.0.0/Breakwater-Pilot-1.0.zip) · [Watch 10 seconds](https://github.com/KanoKeine/breakwater-pilot/releases/download/v1.0.0/Breakwater-Pilot.mp4) · [中文说明](docs/zh-CN.md)
 
+**[Play Buoy Run in your browser](https://kanokeine.github.io/breakwater-pilot/)** · [Offline HTML and source](https://github.com/KanoKeine/breakwater-pilot/releases/tag/buoy-run-v1.0.0)
+
+Tap the gold rings to steer around two islands. Press V to inspect all eight headings. This standalone web example has three courses, the same free Sprat 2D boat and no installation step. The Godot project below has its own single-course demo.
+
 ## Try it
 
 1. Download and extract the project. Open `project.godot` from the extracted folder in Godot 4.5 or later.

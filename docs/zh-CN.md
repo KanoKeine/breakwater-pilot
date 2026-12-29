@@ -1,5 +1,9 @@
 # Breakwater Pilot 单船示例
 
+[在线试玩三条航线](https://kanokeine.github.io/breakwater-pilot/) · [下载独立 HTML 和源码](https://github.com/KanoKeine/breakwater-pilot/releases/tag/buoy-run-v1.0.0)
+
+点金色圆环或编号操船，按 V 查看八方向动画。网页示例使用同一艘免费的 Sprat 引航艇。下方 Godot 工程有一条独立航线。
+
 这是一个可以直接运行和修改的 Godot 4 项目，含一艘引航艇及 64 帧透明素材。解压后导入根目录的 `project.godot`，等待图集导入，再按 F5 运行。项目不联网，无需安装插件。
 
 - 点水面设定目标，或用方向键和 WASD 操舵。依次到达 5 个亮起的浮标。第一次移动才开始计时。
