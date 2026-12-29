@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3142">
+<meta name="description" content="Plan a looping sprite sheet from Blender keyframes. Preview Sprat, calculate Godot playback speed and export CSV. Runs locally in English and Chinese.">
+<title>Sprite loop planner · Breakwater Pilot</title>
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4e9;color:#122f3b;font:16px/1.5 system-ui,"PingFang SC",sans-serif;--deep:#103447;--green:#066960;--line:#c5d4ca;--gold:#ffc653}main,header>div,footer>div{max-width:1060px;padding:0 24px;margin:auto}header,footer{color:#fffefa;background:var(--deep)}header>div,.row,nav,.controls,footer>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,footer>div{min-height:68px;justify-content:space-between;padding-block:12px}header a,footer a{color:inherit}.brand{font-size:16px;display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}.brand img{width:33px;height:33px}a{color:var(--green);font-weight:680;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);border-radius:9px;padding:.5em .86em;background:white;color:var(--deep);min-height:44px;min-width:0}select,button{cursor:pointer;font-weight:680}button:hover{border-color:#167571;background:#e0f1e9}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #ee8544;outline-offset:2px}button:disabled{cursor:default;opacity:.48}.action{background:var(--green);border-color:var(--green);color:white}.action:hover{background:#00554f;color:white}header button{color:#fff;background:none;border-color:#71939e;font-size:14px}header button:hover{color:#122f3b}h1{font-size:clamp(32px,4.8vw,53px);letter-spacing:-.046em;line-height:1.08;margin:.22em 0}h2{font-size:23px;line-height:1.2;letter-spacing:-.022em;margin:0}p{margin:.56em 0}.intro{padding:32px 0 24px}.intro p,.soft{color:#415e63}.kicker{font-size:12px;letter-spacing:.14em;font-weight:820;color:var(--green);text-transform:uppercase}.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}section,.card{min-width:0;border-radius:19px;border:1px solid var(--line);background:#fffef8;padding:23px}.settings{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:19px}label{display:flex;flex-direction:column;justify-content:space-between;min-width:0;font-size:14px;font-weight:700}input{width:100%;margin-top:4px;font:650 20px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;padding:.48em .56em}input:invalid{border-color:#bd5030;background:#fff3e5}.controls{gap:7px;margin-top:16px}.controls button{font-size:14px;padding:.48em .74em}.stage{padding:0;overflow:hidden;background:var(--deep);color:#fff;border-color:var(--deep);display:flex;flex-direction:column}.pond{background:#087981;position:relative;display:flex;isolation:isolate;align-items:center;justify-content:center;min-height:230px;flex:1;background-image:radial-gradient(ellipse at center,#0f999b,#036c76)}.pond:before{position:absolute;content:"";inset:0;opacity:.13;background:repeating-linear-gradient(0deg,#bcfbdb 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#bcfbdb 0 1px,transparent 1px 32px);z-index:-1}.ship{flex:none;width:220px;height:220px;background:url('sprat.webp') 0 0/800% 800% no-repeat;filter:drop-shadow(0 12px 3px #05293343)}.pond i{position:absolute;top:51%;left:50%;width:min(202px,63%);height:46px;transform:translate(-50%,-5%);border:2px solid #b4f4df6b;border-radius:100%;z-index:-1}.pond span,.pond output{position:absolute;top:14px;left:16px;text-transform:uppercase;letter-spacing:.1em;color:#fff;font-size:12px;font-weight:760}.pond output{left:auto;right:16px;font-family:ui-monospace,monospace;letter-spacing:.01em}.bar{padding:15px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}.bar button{background:var(--gold);border-color:var(--gold);min-width:5.8em}.bar small{width:100%;font-size:13px;color:#d0e5e7}.bar select{max-width:100%;font-size:15px}.bar input{margin:0;min-height:24px;accent-color:#ffc653;padding:0}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#bcd3ca;overflow:hidden;border-radius:14px;margin:20px 0}.metric>div{background:#e0efe7;padding:18px 24px;min-width:0}.metric b{display:block;font:750 clamp(18px,2.8vw,30px)/1.4 ui-monospace,monospace;letter-spacing:-.04em;overflow-wrap:anywhere}.metric span{font-size:13px;color:#365550;font-weight:700}.row{justify-content:space-between}.frames{display:grid;gap:7px;grid-template-columns:repeat(8,minmax(0,1fr));margin:16px 0}.frames button{padding:9px 3px;min-height:65px;font:740 16px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.frames button small{display:block;font:640 12px/1.4 system-ui;color:#526e78}.frames button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.frames button[aria-pressed=true] small{color:#ffe185}#note,#error{font-weight:640;color:#04635c;font-size:15px}#error{color:#a73521}#error:empty{display:none}#detail{min-height:1.7em;font-variant-numeric:tabular-nums}.tip{padding:13px 16px;margin-top:15px;font-size:14px;border-radius:0 9px 9px 0;border-left:4px solid #f5ae3e;background:#fff4d8}.below{margin:20px 0 32px}ol{padding-inline-start:1.4em}li{margin-block:8px}code{font-size:.96em;background:#e4efe7;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}footer{font-size:14px}footer>div{padding-block:22px}html:lang(en) [lang=zh],html:lang(zh) [lang=en]{display:none}[hidden]{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.pond{min-height:205px}.ship{width:192px;height:192px}.frames{grid-template-columns:repeat(4,minmax(0,1fr))}.metric>div{padding:12px}.metric{margin:14px 0}.below{margin-top:14px}section{padding:18px}.intro{padding:23px 0 13px}.bar{padding:14px}main,header>div,footer>div{padding-inline:15px}}
+@media(max-width:480px){body{font-size:15px}.settings{gap:12px 10px}section{padding:15px}.metric>div{padding:9px 7px}.metric span{font-size:12px}.metric b{font-size:17px}.bar select{font-size:14px}.controls button{font-size:13px}.frames button{font-size:14px}.brand{font-size:15px}.row h2{font-size:21px}.bar button{min-width:auto}.controls{gap:5px}}
+</style>
+<header><div><a class="brand" href="https://kanokeine.github.io/breakwater-pilot/"><img alt="" src="mark.svg"> Breakwater Pilot</a><button id="lang" type="button">中文</button></div></header>
+<main>
+<div class="intro">
+<div class="kicker">KANOKEINE TOOLS &nbsp; / &nbsp; BLENDER → GODOT</div>
+<h1><span lang="en">Sprite loop planner</span><span lang="zh">精灵动画取帧表</span></h1>
+<p lang="en">Keep the loop smooth when you turn keyframes into a sprite sheet. Leave the repeated end pose out of the export.</p>
+<p lang="zh">把关键帧转成精灵图集时，跳过与起点重复的末帧，让循环衔接自然。</p>
+</div>
+<div class="grid">
+<section>
+<h2><span lang="en">Source animation</span><span lang="zh">原动画</span></h2>
+<div class="settings">
+<label><span lang="en">Scene fps</span><span lang="zh">场景帧率</span><input id="fps" type="number" value="24" required min="1" max="240" step="any"></label>
+<label><span lang="en">Sprite cells</span><span lang="zh">每个方向的格数</span><input id="count" type="number" value="8" required min="1" max="64" step="1"></label>
+<label><span lang="en">First frame</span><span lang="zh">起始帧</span><input id="start" type="number" value="0" required min="0" max="99999" step="1"></label>
+<label><span lang="en">Repeated end frame</span><span lang="zh">重复起点的末帧</span><input id="end" type="number" value="24" required min="1" max="100000" step="1"></label>
+</div>
+<div class="controls"><button id="glb">GLB · 24 fps</button><button id="blend">BLEND · 8 fps</button><button id="other">30 → 12</button></div>
+<p class="soft"><small lang="en">Try the GLB and BLEND examples. Their time spans match even though the first frame differs.</small><small lang="zh">切换 GLB 和 BLEND 示例。两者起始帧不同，循环时长一样。</small></p>
+<p role="alert" id="error"></p></section>
+<section class="stage" aria-label="Sprat">
+  <div class="pond"><i></i><div role="img" aria-label="Sprat" class="ship" id="ship"></div><span>Sprat / 2D</span><output id="phase" aria-live="off">01 / 08</output></div>
+  <div class="bar"><button id="play"></button><select id="dir" aria-label="Heading / 航向"></select><input id="scrub" type="range" min="0" max="7" value="0" aria-label="Sprite index / 帧序号">
+  <small lang="en">Timing preview with the free Sprat sheet. The eight original poses repeat or skip as you change the cell count.</small><small lang="zh">用免费 Sprat 图集预览节奏。调整格数时，八个原始姿态会相应重复或跳过。</small></div>
+</section>
+</div>
+<div class="metric">
+<div><span lang="en">Loop length</span><span lang="zh">循环时长</span><b id="duration"></b></div>
+<div><span lang="en">Godot fps</span><span lang="zh">Godot 帧率</span><b id="rate"></b></div>
+<div><span lang="en">Frame step</span><span lang="zh">取帧间隔</span><b id="step"></b></div>
+</div>
+<section>
+<div class="row"><h2><span lang="en">Render these frames</span><span lang="zh">按顺序渲染这些帧</span></h2><button class="action" id="save"><span lang="en">Download CSV</span><span lang="zh">下载 CSV</span></button></div>
+<div class="frames" id="tiles"></div>
+<div id="detail" aria-live="off"></div>
+<div id="note"></div>
+<div class="tip"><span lang="en">In Godot, set the animation speed to the fps above, keep equal frame durations and turn looping on. The end key stays in your source scene. The CSV starts at index 0 and retains more decimal places than the display.</span><span lang="zh">在 Godot 里按上面的帧率设置动画速度，各帧时长保持一致，打开循环。末尾的重复关键帧留在源场景中。CSV 里的格子编号从 0 开始，小数位比页面显示的更完整。</span></div>
+</section>
+<section class="below">
+<div class="kicker"><span lang="en">Worked example</span><span lang="zh">实际用法</span></div>
+<div lang="en">
+<h2>One second on the water</h2>
+<p>Use the tool with any uniformly timed loop. For the free Sprat sheet, each row has eight cells played at 8 fps. For a 24 fps scene with matching keys at 0 and 24, sample every third frame starting at 0. Stop at 21. Both versions last one second.</p>
+<p>To try our optional 3D packs together in Blender, use a copy of the scene.</p>
+<ol><li>Open <code>Tidemarket.blend</code> and select <strong>07 Postcard Bay</strong>. Keep the scene at 24 fps.</li><li>Import a single fleet GLB, for example <code>brass.glb</code>. Set the top-level waterline Pivot to <code>(0, -5, 0)</code> and its uniform scale to <code>0.5</code>. Keep the original rotation.</li><li>Preview frames 0 through 23. The imported idle motion returns to the starting pose at frame 24. We checked this spot with each of the six boats separately in Blender 4.5.18 and 5.2.6.</li></ol>
+<p>We sell the <a href="https://www.renderhub.com/kanoformlab/breakwater-fleet-6-animated-boats-sprites-and-godot-demo">six animated boats</a> and the <a href="https://www.renderhub.com/kanoformlab/harbor-and-fleet-72-modular-assets-and-6-animated-boats">harbor and fleet bundle</a> on RenderHub. The bundle includes the same six boats. Choose one if needed. Both downloads have separate commercial terms. This calculator and the free Sprat 2D demo work without any purchase.</p>
+</div>
+<div lang="zh">
+<h2>水面上的一秒钟</h2>
+<p>这张表适用于等间隔采样的循环动画。免费 Sprat 图集每行八格，以每秒八帧播放。在 24 帧的场景里，如果第 0 和 24 帧姿态一致，从 0 开始每隔 3 帧取一格，最后一格取 21。两种播放方式都是一秒一圈。</p>
+<p>如果已持有两套三维素材，可以在 Blender 场景副本里试摆。</p>
+<ol><li>打开 <code>Tidemarket.blend</code>，选中 <strong>07 Postcard Bay</strong>，保留每秒 24 帧。</li><li>只导入一艘船的 GLB，例如 <code>brass.glb</code>。选中最上层的水线 Pivot，把位置设为 <code>(0, -5, 0)</code>，三个轴的缩放均设为 <code>0.5</code>，旋转保持原样。</li><li>预览第 0 至 23 帧。第 24 帧会回到初始姿态。六艘船已经逐一在 Blender 4.5.18 和 5.2.6 测过这个位置，每次只摆一艘。</li></ol>
+<p>我们在 RenderHub 销售<a href="https://www.renderhub.com/kanoformlab/breakwater-fleet-6-animated-boats-sprites-and-godot-demo">六艘动画船</a>和<a href="https://www.renderhub.com/kanoformlab/harbor-and-fleet-72-modular-assets-and-6-animated-boats">港口与船队组合</a>。组合已包含相同的六艘船，按需选一款即可。付费素材的授权以各自商品页为准。计算器和 Sprat 二维试玩免费使用。</p>
+</div></section>
+</main>
+<footer><div><nav><a href="https://kanokeine.github.io/breakwater-pilot/"><span lang="en">Play Buoy Run</span><span lang="zh">单船试玩</span></a><a href="https://github.com/KanoKeine/breakwater-pilot"><span lang="en">Source</span><span lang="zh">源代码</span></a><a href="LICENSE.txt">MIT</a></nav>
+<span lang="en">Kanokeine Tools · AI-assisted · All calculations run locally</span><span lang="zh">Kanokeine Tools · 生成式 AI 辅助制作 · 全部计算在本地进行</span></div></footer>
+<noscript>Enable JavaScript to calculate. 请启用 JavaScript 计算。</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fields=['fps','count','start','end'].map($);
+let zh=new URLSearchParams(location.search).get('lang')==='zh', plan=null, slot=0, base=0, running=false, raf=0, playIntent=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr=(en,cn)=>zh?cn:en, fmt=(v,d=5)=>String(+v.toFixed(d));
+const calculate=(fps,n,first,seam)=>{
+ if(!Number.isFinite(fps)||fps<1||fps>240||![n,first,seam].every(Number.isInteger)||n<1||n>64||first<0||first>99999||seam<=first||seam>100000)return null;
+ const length=seam-first, seconds=length/fps, step=length/n;
+ return {fps,n,first,seam,seconds,step,speed:n/seconds,entries:Array.from({length:n},(_,i)=>({i,frame:first+length*i/n,t:i*seconds/n,pose:Math.floor(8*i/n)}))};
+};
+function paint(next,force=false){
+ if(!plan||(!force&&next===slot))return;
+ const cells=$('tiles').children;
+ if(cells[slot])cells[slot].setAttribute('aria-pressed','false');
+ slot=next;
+ const point=plan.entries[slot];
+ cells[slot].setAttribute('aria-pressed','true');
+ $('phase').textContent=String(slot+1).padStart(2,'0')+' / '+String(plan.n).padStart(2,'0');
+ $('scrub').value=String(slot);
+ $('ship').style.backgroundPosition=(point.pose*100/7)+'% '+(Number($('dir').value)*100/7)+'%';
+ $('detail').textContent=tr('Cell ','第 ')+(slot+1)+tr('   ·   Source frame ',' 格   ·   原动画帧 ')+fmt(point.frame)+'   ·   '+fmt(point.t*1000,3)+' ms';
+}
+function loop(now){
+ if(!running||!plan)return;
+ const elapsed=Math.max(0,now-base);
+ paint(Math.floor(elapsed*plan.speed/1000)%plan.n);
+ raf=requestAnimationFrame(loop);
+}
+function play(want){
+ cancelAnimationFrame(raf);
+ running=!!(want&&plan&&!document.hidden);
+ $('play').textContent=running?tr('Pause','暂停'):tr('Play','播放');
+ if(running){base=performance.now()-1000*slot/plan.speed;raf=requestAnimationFrame(loop)}
+}
+function seek(i){if(!plan)return;playIntent=false;play(false);paint(i,true)}
+function refresh(keep=false){
+ const prevIndex=slot;play(false);
+ plan=calculate(...fields.map(el=>el.valueAsNumber));
+ const ok=!!plan;
+ for(const id of ['play','dir','scrub','save'])$(id).disabled=!ok;
+ $('tiles').replaceChildren();$('error').textContent='';$('note').textContent='';$('detail').textContent='';
+ if(!ok){
+  $('error').textContent=tr('Use 1–240 fps, 1–64 whole cells and whole frames from 0 to 100000. The end must be after the first frame.','帧率为 1 到 240，格数为 1 到 64 的整数。帧号填 0 到 100000 的整数，末帧必须大于起始帧。');
+  for(const id of ['phase','duration','rate','step'])$(id).textContent='—';
+  $('ship').hidden=true;return;
+ }
+ $('ship').hidden=false;
+ $('scrub').max=String(plan.n-1);
+ $('duration').textContent=fmt(plan.seconds,6)+' s';
+ $('rate').textContent=fmt(plan.speed,8);
+ $('step').textContent=fmt(plan.step,5);
+ for(const point of plan.entries){
+  const button=document.createElement('button'),label=document.createElement('small');
+  label.textContent=tr('Cell ','格 ')+String(point.i+1).padStart(2,'0');
+  button.append(label,fmt(point.frame,5));button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>seek(point.i));$('tiles').append(button);
+ }
+ const integer=Number.isInteger(plan.step);
+ $('note').textContent=integer?tr('Use frame step '+plan.step+'. Exclude frame '+plan.seam+'.','按 '+plan.step+' 帧的间隔取样。跳过第 '+plan.seam+' 帧。'):tr('Subframes required. Sample fractional frames or pick a cell count that divides '+(plan.seam-plan.first)+'. Rounding each frame changes the rhythm.','需要子帧。按小数帧取样，或把格数改成能整除 '+(plan.seam-plan.first)+' 的数。逐帧取整会打乱节奏。');
+ if(plan.speed>60)$('note').textContent+=tr(' Display refresh rates may limit the preview.',' 屏幕刷新率可能限制预览速度。');
+ paint(keep?Math.min(prevIndex,plan.n-1):0,true);play(playIntent);
+}
+function localize(){
+ document.documentElement.lang=zh?'zh':'en';
+ document.title=tr('Sprite loop planner','精灵动画取帧表')+' · Breakwater Pilot';
+ $('lang').textContent=tr('中文','English');
+ const heading=$('dir').value||'0';
+ $('dir').replaceChildren();
+ const dirs=tr(['East','South-east','South','South-west','West','North-west','North','North-east'],['东','东南','南','西南','西','西北','北','东北']);
+ dirs.forEach((s,i)=>$('dir').add(new Option(tr('Heading · ','航向 · ')+s,i)));
+ $('dir').value=heading;refresh(true);
+}
+for(const el of fields)el.addEventListener('input',()=>refresh());
+for(const [label,vals] of Object.entries({glb:[24,8,0,24],blend:[8,8,1,9],other:[30,12,0,30]})){
+ $(label).onclick=()=>{fields.forEach((el,i)=>el.value=vals[i]);refresh()};
+}
+$('lang').onclick=()=>{zh=!zh;localize()};
+$('dir').onchange=()=>paint(slot,true);
+$('play').onclick=()=>{playIntent=!running;play(playIntent)};
+$('scrub').oninput=()=>seek(+$('scrub').value);
+document.addEventListener('visibilitychange',()=>play(playIntent));
+function csv(p){
+ const lines=['cell_index,source_frame,time_seconds,playback_fps,source_fps,loop_seconds'];
+ for(const a of p.entries)lines.push([a.i,fmt(a.frame,10),fmt(a.t,12),fmt(p.speed,12),fmt(p.fps,12),fmt(p.seconds,12)].join(','));
+ return lines.join('\r\n')+'\r\n';
+}
+$('save').onclick=()=>{
+ if(!plan)return;
+ const path=URL.createObjectURL(new Blob([csv(plan)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=path;a.download='sprite-loop-'+plan.first+'-'+plan.seam+'-'+plan.n+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),30000);
+};
+localize();
+</script>
+</html>

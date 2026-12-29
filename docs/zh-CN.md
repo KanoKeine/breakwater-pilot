@@ -17,6 +17,10 @@
 
 岸边建筑用于展示，未配置陆地碰撞。已在 macOS 的 Godot 4.5.1 和 4.8 验证。未测实体手机。本单船项目及 Sprat 二维图集采用 [MIT 许可](../LICENSE)，可用于商业项目，复用时请保留声明。未附其他船型或 3D 建模源文件。制作使用了生成式 AI 辅助。
 
+## 从 Blender 取帧
+
+用免费的[精灵动画取帧表](https://kanokeine.github.io/breakwater-pilot/loop-planner.html?lang=zh)试不同帧率，检查是否需要子帧，按结果设置 Godot 播放速度。支持下载 CSV，在浏览器本地计算。
+
 ## 六船素材包（可选）
 
 [Breakwater Fleet](https://kanokeine-tools-shop.fourthwall.com/products/breakwater-fleet-6-animated-boats-for-godot-4-blender-glb?utm_source=github&utm_medium=readme&utm_campaign=breakwater_pilot_zh) 是我们单独销售的付费素材包，含六艘船的八方向图集、384 张独立透明帧、Blender 源文件和 GLB 模型。各船可单独导入 Godot，也可在本地合并后按 Tab 换船。完整包采用单独的美术许可。这里的 Sprat 二维图集和示例代码仍可按 MIT 许可免费使用，无需购买。
