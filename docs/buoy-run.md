@@ -2,6 +2,8 @@
 
 Steer a little pilot launch into the gold rings. Tap a number above a ring to let the boat navigate around the two islands. Use the arrow keys or WASD to take the helm. Three courses start in daylight and finish under the lighthouse beam.
 
+[![Buoy Run, a pilot launch racing toward the first gate](buoy-run.jpg)](https://kanokeine.github.io/breakwater-pilot/)
+
 ## Play
 
 Open `index.html` after extracting the entire folder, or open the separate `Buoy-Run-1.0.html` file on its own in a modern browser with Canvas 2D, WebP and Pointer Events. No build step, login or network is needed to play. The single file is convenient for sharing offline. For a hosted example, serve the unzipped directory as static files.
