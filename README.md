@@ -63,6 +63,10 @@ The 2D controller uses a waterline point, a projected velocity and rectangular b
 
 The launch was modeled in Blender and rendered with KeelFrame. Point the bow along +X, put the 3D cursor on the waterline, set eight directions at 30° elevation and 0° starting yaw, use 256 px cells, choose the 3D cursor anchor and set Y to 61%. Keep the seam key at frame 9 and export frames 1–8. [View another sheet in the free viewer](https://kanokeine-workshop.pages.dev/sprite-sheet-viewer-godot?utm_source=github&utm_medium=readme&utm_campaign=breakwater_pilot). The [KeelFrame exporter](https://kanokeine-tools-shop.fourthwall.com/products/keelframe-blender-sprite-sheet-exporter-for-godot-4?utm_source=github&utm_medium=readme&utm_campaign=breakwater_pilot) is a separate paid Blender tool we sell. We may earn revenue from purchases. This project runs independently.
 
+## Optional fleet assets
+
+We sell [Breakwater Fleet](https://kanokeine-tools-shop.fourthwall.com/products/breakwater-fleet-6-animated-boats-for-godot-4-blender-glb?utm_source=github&utm_medium=readme&utm_campaign=breakwater_pilot), a separate pack with six matching sprite sheets, 384 individual transparent frames and the Blender and GLB models for all six boats. You can import one boat at a time or combine the files locally to switch boats with Tab. The pack has its own artwork licence. The Sprat 2D sheet and demo code here remain free under MIT.
+
 ## Licence and testing
 
 The [MIT licence](LICENSE) covers this demo, including the supplied Sprat 2D sheet. Retain the notice when redistributing substantial parts. The Blender source, 3D models and the other boats in the fleet are outside this release.
