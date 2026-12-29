@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8ee">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Pilot a tiny yellow launch through three timed courses or inspect all 64 frames. Play with a pointer or keyboard, learn how Godot boat sprites turn, and download the free MIT project.">
+<title>Buoy Run · Breakwater Pilot</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+  <h1><svg aria-hidden="true" width="45" height="48" viewBox="0 0 45 48"><path d="M8 38V4" stroke="#183442" stroke-width="3" stroke-linecap="round"/><path d="M10 5 42 13 10 22Z" fill="#e95836"/><path d="M10 5 10 22 19 19.5 19 7.3Z" fill="#ffbd36"/><path d="M2 34 Q7 30 13 34 T24 34 T36 34 M2 41 Q7 37 13 41 T24 41 T36 41" fill="none" stroke="#08777d" stroke-width="2.9" stroke-linecap="round"/></svg><span>Buoy Run<small>BREAKWATER PILOT</small></span></h1>
+  <div class="tabs"><button id="sail" aria-pressed="true" data-l="sail">Sail</button><button id="study" aria-pressed="false" data-l="study">Sprites</button></div>
+  <button id="lang" lang="zh-CN">中文</button>
+</header>
+<main>
+  <section class="board" aria-label="Breakwater Pilot">
+    <div id="strip">
+      <div class="stats">
+        <span><b id="courseLabel" data-l="course">Course</b><strong id="route">01</strong></span>
+        <span><b id="progressLabel" data-l="marks">Buoys</b><strong id="progress">0 / 5</strong></span>
+        <span><b id="clockLabel" data-l="time">Time</b><strong id="clock">0.00 s</strong></span>
+        <span><b id="bestLabel" data-l="best">Best</b><strong id="best">—</strong></span>
+      </div>
+      <div class="tools"><button id="hold" data-l="pause">Pause</button><button id="restart" data-l="reset">Reset</button></div>
+    </div>
+    <div id="stage">
+      <canvas id="water" width="1080" height="640" tabindex="0" aria-label="Pilot boat game" aria-describedby="hint"></canvas>
+      <div id="prompt" hidden><div class="ticket">
+        <div id="stamp"></div>
+        <h2 id="title"></h2>
+        <p id="subtitle"></p>
+        <div class="controls"><button id="primary"></button><button id="again" data-l="again">Replay</button></div>
+      </div></div>
+    </div>
+    <div class="under">
+      <div id="courses" class="controls" aria-label="Courses">
+        <button id="trip0" data-l="c0" aria-pressed="true">Lagoon</button>
+        <button id="trip1" data-l="c1" aria-pressed="false">Crossing</button>
+        <button id="trip2" data-l="c2" aria-pressed="false">Night watch</button>
+      </div>
+      <div id="inspect" class="controls" hidden>
+        <button id="left" data-l="turnL">Turn left</button>
+        <button id="right" data-l="turnR">Turn right</button>
+        <button id="step" data-l="advance">Next frame</button>
+      </div>
+      <p id="hint" data-l="ready">Tap the gold ring or steer with the arrow keys.</p>
+    </div>
+    <p id="announce" class="sr" role="status" aria-live="polite"></p>
+  </section>
+  <aside>
+    <details>
+      <summary data-l="help">Controls &amp; scoring</summary>
+      <p data-l="h1">Tap a numbered gold ring to navigate there. You can also drag a course across the water. The arrow keys and WASD take over immediately. The clock starts on your first input. Collect every ring in order.</p>
+      <p data-l="h2">Space pauses or resumes, R resets, V opens the sprite viewer. In the viewer use left or right to turn, up to step and Space to hold. Switch to Sail to return. Your time stays paused while you inspect.</p>
+      <p id="medals"></p>
+    </details>
+    <details>
+      <summary data-l="learn">Build with the boat</summary>
+      <p data-l="pivot">Rows face E, SE, S, SW, W, NW, N, NE. Each of the eight columns lasts 125 ms. The dotted guides meet at (128, 156) in a 256 px frame. Keeping that waterline point fixed prevents sliding when you turn.</p>
+      <p data-l="sys">Try it in Godot 4.5 or later. Unzip the project, import project.godot and press F5. The download contains the original transparent PNG and a single-course Godot demo. This browser edition adds two courses and steers around shoals.</p>
+    </details>
+    <a class="download" href="https://github.com/KanoKeine/breakwater-pilot/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-l="download">Free Godot project</a>
+  </aside>
+  <footer><span data-l="by">Kanokeine Tools · AI-assisted</span>
+    <a href="https://github.com/KanoKeine/breakwater-pilot" target="_blank" rel="noopener noreferrer" id="source" data-l="source">Source &amp; guide</a>
+    <details><summary data-l="license">MIT licence</summary><pre>MIT License
+
+Copyright (c) 2026 Kanokeine Tools
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+  </footer>
+</main>
+<noscript>Please enable JavaScript to play. 请启用 JavaScript 运行试玩。</noscript>
+<script src="helm.js"></script>
+<script src="chart.js"></script>
+<script src="buoy.js"></script>
+</body>
+</html>
