@@ -6,6 +6,8 @@ Steer a little pilot launch into the gold rings. Tap a number above a ring to le
 
 ## Play
 
+[Download the offline course pack](offline/Buoy-Run-1.0.zip) · [Release and checksums](https://github.com/KanoKeine/breakwater-pilot/releases/tag/buoy-run-v1.0.0)
+
 Open `index.html` after extracting the entire folder, or open the separate `Buoy-Run-1.0.html` file on its own in a modern browser with Canvas 2D, WebP and Pointer Events. No build step, login or network is needed to play. The single file is convenient for sharing offline. For a hosted example, serve the unzipped directory as static files.
 
 - Tap or drag on water to steer. Ring numbers work as destinations. Cross each lit ring in order.
